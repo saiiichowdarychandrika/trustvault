@@ -1,0 +1,1 @@
+{% macro tile(n) %}{% set e = (n.rsplit('.',1)[1]|lower if '.' in n else 'file') %}<span class="tile t-{{ e if e in ('pdf','docx','txt') else 'x' }}">{{ e[:4] }}</span>{% endmacro %}

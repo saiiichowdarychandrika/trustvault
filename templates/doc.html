@@ -1,0 +1,24 @@
+{% extends "base.html" %}{% from "_macros.html" import tile %}{% block title %}{{ doc.filename }} - TrustVault{% endblock %}{% block body %}
+<a class=crumb href="/">Back to My documents</a>
+<div class=dhead>{{ tile(doc.filename) }}<div><h1>{{ doc.filename }}</h1>
+<div class=meta><span>{{ doc.size|filesize }}</span><span>Added {{ doc.created_at[:10] }}</span><span>Your access <span class="lvl lvl-{{ level }}">{{ level }}</span></span></div></div></div>
+<div class=actions>{% if can_view %}<a class="btn primary" href="/docs/{{ doc.id }}/view">View</a>{% endif %}
+{% if can_dl %}<a class=btn href="/docs/{{ doc.id }}/download">Download</a>{% endif %}
+{% if can_manage %}<a class=btn href="/audit?doc={{ doc.id }}">Audit log for this document</a>{% endif %}</div>
+{% if not can_dl and can_view %}<p class=sub>You can view this document but not download it.</p>{% endif %}
+{% if level=='admin' %}<p class=sub>You are managing this document as an admin. Admins cannot open its contents.</p>{% endif %}
+{% if can_manage %}
+<h2>Sharing</h2><p class=sub>Revoking removes access immediately, including any link the person already has.</p>
+<form class="panel shareform" method=post action="/docs/{{ doc.id }}/share"><input type=hidden name=csrf value="{{ csrf }}">
+<div><label for=su>Share with</label><input id=su name=username required placeholder="Their username"></div>
+<button class="btn primary">Share document</button>
+<fieldset class="seg full"><legend>Permission</legend>
+<label><input type=radio name=level value=view checked><span>View only</span></label>
+<label><input type=radio name=level value=download><span>View and download</span></label></fieldset></form>
+<div class=list style="margin-top:1rem"><div class=scroll><table><thead><tr><th>Person<th>Permission<th></tr></thead><tbody>
+{% for s in shares %}<tr><td><b>{{ s.username }}</b><td><span class="lvl lvl-{{ s.level }}">{{ s.level }}</span><td style="text-align:right">
+<form class=inline method=post action="/docs/{{ doc.id }}/revoke"><input type=hidden name=csrf value="{{ csrf }}"><input type=hidden name=username value="{{ s.username }}"><button class="small danger">Revoke access</button></form></tr>
+{% else %}<tr><td class=empty colspan=3>This document is private. Only you can open it.</tr>{% endfor %}</tbody></table></div></div>
+<div class=zone><div><h2>Delete this document</h2><p>This permanently removes the file and all sharing. The audit log keeps a record.</p></div>
+<form method=post action="/docs/{{ doc.id }}/delete" onsubmit="return confirm('Delete this document permanently?')"><input type=hidden name=csrf value="{{ csrf }}"><button class=danger>Delete document</button></form></div>
+{% endif %}{% endblock %}

@@ -1,0 +1,6 @@
+<!doctype html><meta charset=utf-8><title>{{ name }}</title>
+<style>body{font:16px/1.6 system-ui;max-width:780px;margin:2rem auto;padding:0 1rem;color:#1a1a1a}
+.note{background:#fff8e1;padding:.5rem .8rem;border-radius:6px;font-size:13px}p{white-space:pre-wrap;margin:.4rem 0}</style>
+<h2>{{ name }}</h2>
+<div class=note>Text-only preview. Formatting, tables and images are not shown.</div>
+{% for p in paras %}<p>{{ p }}</p>{% endfor %}

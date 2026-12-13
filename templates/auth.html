@@ -1,0 +1,23 @@
+{% extends "base.html" %}{% block title %}{{ title }} - TrustVault{% endblock %}
+{% block anon %}<div class=split>
+<section class=hero><a class=brand href="/"><svg><use href="#logo"/></svg>TrustVault</a>
+<div><h1>Share files. Keep the key.</h1><p>Upload a document, choose who may open it and at what level, and take access back the moment you need to.</p></div>
+<svg class="vault" viewBox="0 0 400 400" fill="none" stroke="currentColor" aria-hidden="true">
+<circle cx="200" cy="200" r="190" stroke-width="3" opacity="0.5"></circle>
+<circle cx="200" cy="200" r="168" stroke-width="14" opacity="0.18"></circle>
+<g class="dial"><circle cx="200" cy="200" r="135" stroke-width="14" stroke-dasharray="2 14.1" opacity="0.9"></circle>
+<circle cx="200" cy="200" r="112" stroke-width="2.5"></circle>
+<path d="M200 88v-24M200 312v24M88 200H64M312 200h24" stroke-width="5" stroke-linecap="round"></path></g>
+<circle cx="200" cy="200" r="70" stroke-width="2.5" opacity="0.8"></circle>
+<circle cx="200" cy="190" r="17" fill="currentColor" stroke="none"></circle>
+<path d="M200 200l-9 38h18z" fill="currentColor" stroke="none"></path></svg></section>
+<section class=formside><div class=formbox>
+{% for m in get_flashed_messages() %}<div class=flash role=status>{{ m }}</div>{% endfor %}
+<h2>{{ 'Welcome back' if title=='Log in' else 'Create your account' }}</h2>
+<p class=sub>{{ 'Log in to see your documents.' if title=='Log in' else 'It takes a few seconds. Your files stay private until you share them.' }}</p>
+<form method=post><input type=hidden name=csrf value="{{ csrf }}">
+<div class=field><label for=u>Username</label><input id=u name=username required autofocus autocomplete=username pattern="[A-Za-z0-9_]{3,32}" title="3 to 32 letters, digits or underscores"></div>
+<div class=field><label for=p>Password</label><input id=p name=password type=password required minlength=8 autocomplete="{{ 'current-password' if title=='Log in' else 'new-password' }}"></div>
+<button class="btn primary">{{ title }}</button></form>
+<p class=alt>{% if title=='Log in' %}New here? <a href="/register">Create an account</a>{% else %}Already registered? <a href="/login">Log in</a>{% endif %}</p>
+</div></section></div>{% endblock %}

@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block title %}{{ code }} - TrustVault{% endblock %}
+{% block body %}<div class=errbox><div class=code>{{ code }}</div><h1>{{ msg }}</h1><a class="btn primary" href="/">Go to My documents</a></div>{% endblock %}
+{% block anon %}<div class=errbox><div class=code>{{ code }}</div><h1>{{ msg }}</h1><a class="btn primary" href="/login">Go to log in</a></div>{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% from "_macros.html" import tile %}{% block body %}
+<div class=hello><h1>Hello, {{ me.username }}</h1>
+<p class=sub>You own {{ owned|length }} document{{ '' if owned|length==1 else 's' }} and {{ shared|length }} {{ 'has' if shared|length==1 else 'have' }} been shared with you.</p></div>
+<form class=drop method=post action="/upload" enctype=multipart/form-data><input type=hidden name=csrf value="{{ csrf }}">
+<div><p><strong>Add a document</strong></p><p class=hint>PDF, Word, text or any file up to 5 MB. It stays private until you share it. <span id=fname></span></p></div>
+<div class=pick><input type=file name=file id=file required><button class="btn gold">Upload</button></div></form>
+<h2>Owned by me</h2>
+<div class=list><div class=scroll><table><thead><tr><th>Document<th>Size<th>Added</tr></thead><tbody>
+{% for d in owned %}<tr><td><a class=file href="/docs/{{ d.id }}">{{ tile(d.filename) }}<span>{{ d.filename }}</span></a><td>{{ d.size|filesize }}<td>{{ d.created_at[:10] }}</tr>
+{% else %}<tr><td class=empty colspan=3>You have no documents yet. Choose a file above to add your first one.</tr>{% endfor %}</tbody></table></div></div>
+<h2>Shared with me</h2>
+<div class=list><div class=scroll><table><thead><tr><th>Document<th>Owner<th>Your access</tr></thead><tbody>
+{% for d in shared %}<tr><td><a class=file href="/docs/{{ d.id }}">{{ tile(d.filename) }}<span>{{ d.filename }}</span></a><td>{{ d.owner }}<td><span class="lvl lvl-{{ d.level }}">{{ d.level }}</span></tr>
+{% else %}<tr><td class=empty colspan=3>Nothing has been shared with you yet.</tr>{% endfor %}</tbody></table></div></div>
+<script>document.getElementById('file').addEventListener('change',e=>{document.getElementById('fname').textContent=e.target.files[0]?'Selected: '+e.target.files[0].name:''})</script>
+{% endblock %}
